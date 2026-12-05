@@ -1,0 +1,2 @@
+NAME                    ADDRESSTYPE   PORTS   ENDPOINTS                            AGE
+phoenix-service-k4mss   IPv4          8000    10.244.1.15,10.244.2.5,10.244.1.16   3d21h

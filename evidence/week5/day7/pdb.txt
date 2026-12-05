@@ -1,0 +1,2 @@
+NAME          MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+phoenix-pdb   2               N/A               1                     19h

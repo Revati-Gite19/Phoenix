@@ -1,0 +1,71 @@
+Name:             phoenix-deployment-55544c6cbf-nchc2
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             phoenix-cluster-worker/172.19.0.3
+Start Time:       Wed, 02 Dec 2026 06:11:01 +0000
+Labels:           app=phoenix-api
+                  pod-template-hash=55544c6cbf
+Annotations:      <none>
+Status:           Running
+IP:               10.244.2.13
+IPs:
+  IP:           10.244.2.13
+Controlled By:  ReplicaSet/phoenix-deployment-55544c6cbf
+Containers:
+  phoenix-api:
+    Container ID:   containerd://73f97d9431dd1b5e64ccc42d1b02930dd3a863c99aabd689c2288487cb6322b3
+    Image:          phoenix-api:v3
+    Image ID:       docker.io/library/import-2026-12-02@sha256:c53d3feef38130dde8c7263caaafd95dc3c5c9361bf3d370948b9993890e52f6
+    Port:           8000/TCP (http)
+    Host Port:      0/TCP (http)
+    State:          Running
+      Started:      Thu, 03 Dec 2026 04:36:11 +0000
+    Last State:     Terminated
+      Reason:       Completed
+      Exit Code:    0
+      Started:      Wed, 02 Dec 2026 06:11:02 +0000
+      Finished:     Thu, 03 Dec 2026 04:36:10 +0000
+    Ready:          True
+    Restart Count:  1
+    Limits:
+      cpu:     500m
+      memory:  256Mi
+    Requests:
+      cpu:        50m
+      memory:     64Mi
+    Liveness:     http-get http://:8000/healthz delay=0s timeout=1s period=10s #success=1 #failure=3
+    Readiness:    http-get http://:8000/readyz delay=0s timeout=1s period=5s #success=1 #failure=2
+    Startup:      http-get http://:8000/startupz delay=0s timeout=1s period=5s #success=1 #failure=12
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-6kvwh (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-6kvwh:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                  From     Message
+  ----     ------     ----                 ----     -------
+  Warning  Unhealthy  99m (x3 over 99m)    kubelet  spec.containers{phoenix-api}: Liveness probe failed: HTTP probe failed with statuscode: 503
+  Normal   Killing    99m                  kubelet  spec.containers{phoenix-api}: Container phoenix-api failed liveness probe, will be restarted
+  Normal   Pulled     99m (x2 over 24h)    kubelet  spec.containers{phoenix-api}: Container image "phoenix-api:v3" already present on machine and can be accessed by the pod
+  Normal   Created    99m (x2 over 24h)    kubelet  spec.containers{phoenix-api}: Container created
+  Normal   Started    99m (x2 over 24h)    kubelet  spec.containers{phoenix-api}: Container started
+  Warning  Unhealthy  99m (x2 over 99m)    kubelet  spec.containers{phoenix-api}: Readiness probe failed: Get "http://10.244.2.13:8000/readyz": dial tcp 10.244.2.13:8000: connect: connection refused
+  Warning  Unhealthy  98m (x9 over 24h)    kubelet  spec.containers{phoenix-api}: Startup probe failed: HTTP probe failed with statuscode: 503
+  Warning  Unhealthy  5m (x56 over 9m20s)  kubelet  spec.containers{phoenix-api}: Readiness probe failed: HTTP probe failed with statuscode: 503

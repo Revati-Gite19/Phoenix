@@ -1,0 +1,8 @@
+LAST SEEN   TYPE      REASON      OBJECT                                    MESSAGE
+83m         Warning   Unhealthy   pod/phoenix-deployment-55544c6cbf-nchc2   Liveness probe failed: HTTP probe failed with statuscode: 503
+83m         Normal    Killing     pod/phoenix-deployment-55544c6cbf-nchc2   Container phoenix-api failed liveness probe, will be restarted
+83m         Normal    Pulled      pod/phoenix-deployment-55544c6cbf-nchc2   Container image "phoenix-api:v3" already present on machine and can be accessed by the pod
+83m         Normal    Created     pod/phoenix-deployment-55544c6cbf-nchc2   Container created
+83m         Normal    Started     pod/phoenix-deployment-55544c6cbf-nchc2   Container started
+83m         Warning   Unhealthy   pod/phoenix-deployment-55544c6cbf-nchc2   Readiness probe failed: Get "http://10.244.2.13:8000/readyz": dial tcp 10.244.2.13:8000: connect: connection refused
+83m         Warning   Unhealthy   pod/phoenix-deployment-55544c6cbf-nchc2   Startup probe failed: HTTP probe failed with statuscode: 503

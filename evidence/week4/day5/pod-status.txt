@@ -1,0 +1,4 @@
+NAME                                  READY   STATUS    RESTARTS       AGE     IP            NODE                      NOMINATED NODE   READINESS GATES
+phoenix-deployment-55544c6cbf-8bwch   1/1     Running   0              27h     10.244.1.9    phoenix-cluster-worker2   <none>           <none>
+phoenix-deployment-55544c6cbf-nchc2   1/1     Running   2 (175m ago)   27h     10.244.2.13   phoenix-cluster-worker    <none>           <none>
+phoenix-deployment-55544c6cbf-x6mx6   1/1     Running   0              4m57s   10.244.2.15   phoenix-cluster-worker    <none>           <none>

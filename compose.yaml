@@ -1,0 +1,17 @@
+
+
+services:
+  phoenix-api-1:
+    image: phoenix-api:v1
+    container_name: phoenix-api-1
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  phoenix-api-2:
+    image: phoenix-api:v1
+    container_name: phoenix-api-2
+    ports:
+      - "8001:8000"
+    restart: unless-stopped
+

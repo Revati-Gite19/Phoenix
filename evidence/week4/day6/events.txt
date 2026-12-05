@@ -1,0 +1,26 @@
+LAST SEEN   TYPE      REASON                         OBJECT                                     MESSAGE
+3h22m       Normal    Pulled                         pod/phoenix-deployment-55544c6cbf-nchc2    Container image "phoenix-api:v3" already present on machine and can be accessed by the pod
+3h22m       Normal    Started                        pod/phoenix-deployment-55544c6cbf-nchc2    Container started
+3h22m       Normal    Created                        pod/phoenix-deployment-55544c6cbf-nchc2    Container created
+3h22m       Warning   Unhealthy                      pod/phoenix-deployment-55544c6cbf-nchc2    Startup probe failed: HTTP probe failed with statuscode: 503
+3h32m       Warning   Unhealthy                      pod/phoenix-deployment-55544c6cbf-nchc2    Readiness probe failed: HTTP probe failed with statuscode: 503
+31m         Warning   FailedToUpdateEndpointSlices   service/phoenix-service                    Error updating Endpoint Slices for Service default/phoenix-service: failed to update phoenix-service-k4mss EndpointSlice for Service default/phoenix-service: Unauthorized
+31m         Warning   FailedToUpdateEndpoint         endpoints/phoenix-service                  Failed to update endpoint default/phoenix-service: Unauthorized
+3h22m       Warning   Unhealthy                      pod/phoenix-deployment-55544c6cbf-nchc2    Liveness probe failed: Get "http://10.244.2.13:8000/healthz": dial tcp 10.244.2.13:8000: connect: connection refused
+31m         Normal    Killing                        pod/phoenix-deployment-55544c6cbf-5bc46    Stopping container phoenix-api
+31m         Normal    Scheduled                      pod/phoenix-deployment-55544c6cbf-x6mx6    Successfully assigned default/phoenix-deployment-55544c6cbf-x6mx6 to phoenix-cluster-worker
+31m         Normal    SuccessfulCreate               replicaset/phoenix-deployment-55544c6cbf   Created pod: phoenix-deployment-55544c6cbf-x6mx6
+31m         Warning   FailedCreate                   replicaset/phoenix-deployment-55544c6cbf   Error creating: Unauthorized
+31m         Normal    Started                        pod/phoenix-deployment-55544c6cbf-x6mx6    Container started
+31m         Normal    Pulled                         pod/phoenix-deployment-55544c6cbf-x6mx6    Container image "phoenix-api:v3" already present on machine and can be accessed by the pod
+31m         Normal    Created                        pod/phoenix-deployment-55544c6cbf-x6mx6    Container created
+31m         Warning   Unhealthy                      pod/phoenix-deployment-55544c6cbf-x6mx6    Startup probe failed: Get "http://10.244.2.15:8000/startupz": dial tcp 10.244.2.15:8000: connect: connection refused
+31m         Warning   Unhealthy                      pod/phoenix-deployment-55544c6cbf-x6mx6    Startup probe failed: HTTP probe failed with statuscode: 503
+8m54s       Normal    Killing                        pod/phoenix-deployment-55544c6cbf-8bwch    Stopping container phoenix-api
+8m54s       Normal    Scheduled                      pod/phoenix-deployment-55544c6cbf-26rcz    Successfully assigned default/phoenix-deployment-55544c6cbf-26rcz to phoenix-cluster-worker2
+8m54s       Normal    SuccessfulCreate               replicaset/phoenix-deployment-55544c6cbf   Created pod: phoenix-deployment-55544c6cbf-26rcz
+8m53s       Normal    Pulled                         pod/phoenix-deployment-55544c6cbf-26rcz    Container image "phoenix-api:v3" already present on machine and can be accessed by the pod
+8m52s       Normal    Started                        pod/phoenix-deployment-55544c6cbf-26rcz    Container started
+8m52s       Normal    Created                        pod/phoenix-deployment-55544c6cbf-26rcz    Container created
+8m48s       Warning   Unhealthy                      pod/phoenix-deployment-55544c6cbf-26rcz    Startup probe failed: Get "http://10.244.1.10:8000/startupz": dial tcp 10.244.1.10:8000: connect: connection refused
+8m28s       Warning   Unhealthy                      pod/phoenix-deployment-55544c6cbf-26rcz    Startup probe failed: HTTP probe failed with statuscode: 503

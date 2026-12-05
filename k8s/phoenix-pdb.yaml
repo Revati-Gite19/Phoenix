@@ -1,0 +1,13 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+
+metadata:
+  name: phoenix-pdb
+  namespace: default
+
+spec:
+  minAvailable: 2
+
+  selector:
+    matchLabels:
+      app: phoenix-api

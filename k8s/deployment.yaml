@@ -1,0 +1,63 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: phoenix-deployment
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: phoenix-api
+
+  template:
+    metadata:
+      labels:
+        app: phoenix-api
+
+    spec:
+      containers:
+        - name: phoenix-api
+          image: phoenix-api:v2
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 8000
+              name: http
+              protocol: TCP
+
+          # Startup Probe
+          startupProbe:
+            httpGet:
+              path: /startupz
+              port: 8000
+            periodSeconds: 5
+            failureThreshold: 12
+
+          # Liveness Probe
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            periodSeconds: 10
+            failureThreshold: 3
+
+          # Readiness Probe
+                    # Readiness Probe
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8000
+            periodSeconds: 5
+            failureThreshold: 2
+
+          # CPU and Memory Resource Management
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"

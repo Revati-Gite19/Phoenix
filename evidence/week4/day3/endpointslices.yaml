@@ -1,0 +1,90 @@
+apiVersion: v1
+items:
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 172.19.0.4
+    conditions:
+      ready: true
+  kind: EndpointSlice
+  metadata:
+    creationTimestamp: "2026-12-01T06:52:48Z"
+    generation: 1
+    labels:
+      kubernetes.io/service-name: kubernetes
+    name: kubernetes
+    namespace: default
+    resourceVersion: "222"
+    uid: eb398eba-d535-4c65-a840-46c779a324ef
+  ports:
+  - name: https
+    port: 6443
+    protocol: TCP
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.244.2.13
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: phoenix-cluster-worker
+    targetRef:
+      kind: Pod
+      name: phoenix-deployment-55544c6cbf-nchc2
+      namespace: default
+      uid: 87863c1f-4789-4494-8d22-4e192a11bbfd
+  - addresses:
+    - 10.244.1.9
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: phoenix-cluster-worker2
+    targetRef:
+      kind: Pod
+      name: phoenix-deployment-55544c6cbf-8bwch
+      namespace: default
+      uid: a9e16608-6676-4ba8-b14e-60b21836bcb8
+  - addresses:
+    - 10.244.2.14
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: phoenix-cluster-worker
+    targetRef:
+      kind: Pod
+      name: phoenix-deployment-55544c6cbf-5bc46
+      namespace: default
+      uid: fdbf8ec7-9d03-43b7-8890-b30deccfd59e
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-03T06:11:41Z"
+    creationTimestamp: "2026-12-01T08:34:25Z"
+    generateName: phoenix-service-
+    generation: 70
+    labels:
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: phoenix-service
+    name: phoenix-service-k4mss
+    namespace: default
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: phoenix-service
+      uid: e130ecee-9ca0-4349-9e71-00bf228f8da1
+    resourceVersion: "44004"
+    uid: a477d079-07d8-485c-9f87-c9ba493cb7d4
+  ports:
+  - name: ""
+    port: 8000
+    protocol: TCP
+kind: List
+metadata:
+  resourceVersion: ""

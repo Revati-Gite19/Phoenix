@@ -1,0 +1,6 @@
+NAME                            DESIRED   CURRENT   READY   AGE
+phoenix-deployment-55544c6cbf   3         3         3       27h
+phoenix-deployment-6bcbc5df99   0         0         0       45h
+phoenix-deployment-78c8c9b778   0         0         0       47h
+phoenix-deployment-7b4b55b98    0         0         0       2d1h
+phoenix-deployment-844cbb76c6   0         0         0       28h
