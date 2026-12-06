@@ -1,0 +1,40 @@
+Name:                   phoenix-deployment
+Namespace:              default
+CreationTimestamp:      Tue, 01 Dec 2026 07:30:41 +0000
+Labels:                 <none>
+Annotations:            deployment.kubernetes.io/revision: 8
+Selector:               app=phoenix-api
+Replicas:               3 desired | 3 updated | 3 total | 3 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  1 max unavailable, 0 max surge
+Pod Template:
+  Labels:  app=phoenix-api
+  Containers:
+   phoenix-api:
+    Image:      phoenix-api:v5
+    Port:       8000/TCP (http)
+    Host Port:  0/TCP (http)
+    Limits:
+      cpu:     500m
+      memory:  256Mi
+    Requests:
+      cpu:                      50m
+      memory:                   64Mi
+    Liveness:                   http-get http://:8000/healthz delay=0s timeout=1s period=10s #success=1 #failure=3
+    Readiness:                  http-get http://:8000/readyz delay=0s timeout=1s period=5s #success=1 #failure=2
+    Startup:                    http-get http://:8000/startupz delay=0s timeout=1s period=5s #success=1 #failure=12
+    Environment:                <none>
+    Mounts:                     <none>
+  Volumes:                      <none>
+  Topology Spread Constraints:  kubernetes.io/hostname:DoNotSchedule when max skew 1 is exceeded for selector app=phoenix-api
+  Node-Selectors:               <none>
+  Tolerations:                  <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  phoenix-deployment-7b4b55b98 (0/0 replicas created), phoenix-deployment-78c8c9b778 (0/0 replicas created), phoenix-deployment-6bcbc5df99 (0/0 replicas created), phoenix-deployment-844cbb76c6 (0/0 replicas created), phoenix-deployment-55544c6cbf (0/0 replicas created), phoenix-deployment-79879959b4 (0/0 replicas created), phoenix-deployment-7fbd97cbcf (0/0 replicas created)
+NewReplicaSet:   phoenix-deployment-84967764bb (3/3 replicas created)
+Events:          <none>

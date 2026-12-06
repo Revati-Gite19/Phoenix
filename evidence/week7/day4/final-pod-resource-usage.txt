@@ -1,0 +1,4 @@
+NAME                                  CPU(cores)   MEMORY(bytes)   
+phoenix-deployment-84967764bb-9r8br   6m           44Mi            
+phoenix-deployment-84967764bb-fs75z   5m           47Mi            
+phoenix-deployment-84967764bb-p9nmw   8m           57Mi            

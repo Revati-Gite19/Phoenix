@@ -1,0 +1,10 @@
+LAST SEEN   TYPE      REASON             OBJECT                                     MESSAGE
+63m         Normal    Scheduled          pod/phoenix-deployment-84967764bb-9r8br    Successfully assigned default/phoenix-deployment-84967764bb-9r8br to phoenix-cluster-worker2
+63m         Normal    Killing            pod/phoenix-deployment-84967764bb-cz7p7    Stopping container phoenix-api
+63m         Normal    SuccessfulCreate   replicaset/phoenix-deployment-84967764bb   Created pod: phoenix-deployment-84967764bb-9r8br
+63m         Normal    Pulled             pod/phoenix-deployment-84967764bb-9r8br    Container image "phoenix-api:v5" already present on machine and can be accessed by the pod
+63m         Normal    Created            pod/phoenix-deployment-84967764bb-9r8br    Container created
+63m         Normal    Started            pod/phoenix-deployment-84967764bb-9r8br    Container started
+63m         Warning   Unhealthy          pod/phoenix-deployment-84967764bb-cz7p7    Readiness probe failed: Get "http://10.244.2.21:8000/readyz": dial tcp 10.244.2.21:8000: connect: connection refused
+63m         Warning   Unhealthy          pod/phoenix-deployment-84967764bb-9r8br    Startup probe failed: Get "http://10.244.1.27:8000/startupz": dial tcp 10.244.1.27:8000: connect: connection refused
+63m         Warning   Unhealthy          pod/phoenix-deployment-84967764bb-9r8br    Startup probe failed: HTTP probe failed with statuscode: 503
