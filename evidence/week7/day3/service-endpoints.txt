@@ -1,0 +1,2 @@
+NAME              ENDPOINTS                                            AGE
+phoenix-service   10.244.1.25:8000,10.244.1.27:8000,10.244.2.20:8000   5d8h

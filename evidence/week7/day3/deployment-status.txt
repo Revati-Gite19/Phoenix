@@ -1,0 +1,2 @@
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+phoenix-deployment   3/3     3            3           5d10h
