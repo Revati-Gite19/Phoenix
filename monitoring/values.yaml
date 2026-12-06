@@ -1,0 +1,113 @@
+
+# ============================================================
+# PHOENIX - Self-Healing Kubernetes Platform
+# Monitoring Configuration
+# Helm Chart: kube-prometheus-stack 94.5.0
+# ============================================================
+
+
+# ------------------------------------------------------------
+# 1. PROMETHEUS CONFIGURATION
+# ------------------------------------------------------------
+
+prometheus:
+  enabled: true
+
+  prometheusSpec:
+    replicas: 1
+
+    # Metrics retention
+    retention: 3d
+    retentionSize: "3GB"
+
+    # CPU and Memory resources
+    resources:
+      requests:
+        cpu: 100m
+        memory: 512Mi
+      limits:
+        cpu: 500m
+        memory: 1Gi
+
+    # Persistent storage configuration
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: standard
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 5Gi
+
+
+# ------------------------------------------------------------
+# 2. GRAFANA CONFIGURATION
+# ------------------------------------------------------------
+
+grafana:
+  enabled: true
+  replicas: 1
+
+  # Persistent storage
+  persistence:
+    enabled: true
+    storageClassName: standard
+    accessModes:
+      - ReadWriteOnce
+    size: 1Gi
+
+  # Resource allocation
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 300m
+      memory: 384Mi
+
+  # Startup probe: allow Grafana sufficient startup time
+  startupProbe:
+    httpGet:
+      path: /healthz
+      port: grafana
+    initialDelaySeconds: 10
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 30
+
+
+# ------------------------------------------------------------
+# 3. ALERTMANAGER CONFIGURATION
+# ------------------------------------------------------------
+
+alertmanager:
+  enabled: true
+
+  alertmanagerSpec:
+    replicas: 1
+
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 200m
+        memory: 128Mi
+
+
+# ------------------------------------------------------------
+# 4. KUBERNETES NODE METRICS
+# ------------------------------------------------------------
+
+nodeExporter:
+  enabled: true
+
+
+# ------------------------------------------------------------
+# 5. KUBERNETES OBJECT STATE METRICS
+# ------------------------------------------------------------
+
+kubeStateMetrics:
+  enabled: true
+

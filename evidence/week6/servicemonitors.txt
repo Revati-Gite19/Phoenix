@@ -1,0 +1,15 @@
+NAMESPACE    NAME                                                 AGE
+default      phoenix-servicemonitor                               6h27m
+monitoring   phoenix-monitoring-grafana                           19h
+monitoring   phoenix-monitoring-kube-pr-alertmanager              19h
+monitoring   phoenix-monitoring-kube-pr-apiserver                 19h
+monitoring   phoenix-monitoring-kube-pr-coredns                   19h
+monitoring   phoenix-monitoring-kube-pr-kube-controller-manager   19h
+monitoring   phoenix-monitoring-kube-pr-kube-etcd                 19h
+monitoring   phoenix-monitoring-kube-pr-kube-proxy                19h
+monitoring   phoenix-monitoring-kube-pr-kube-scheduler            19h
+monitoring   phoenix-monitoring-kube-pr-kubelet                   19h
+monitoring   phoenix-monitoring-kube-pr-operator                  19h
+monitoring   phoenix-monitoring-kube-pr-prometheus                19h
+monitoring   phoenix-monitoring-kube-state-metrics                19h
+monitoring   phoenix-monitoring-prometheus-node-exporter          19h

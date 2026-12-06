@@ -1,0 +1,9 @@
+NAME                                                     READY   STATUS    RESTARTS   AGE   IP            NODE                            NOMINATED NODE   READINESS GATES
+alertmanager-phoenix-monitoring-kube-pr-alertmanager-0   2/2     Running   0          19h   10.244.1.17   phoenix-cluster-worker2         <none>           <none>
+phoenix-monitoring-grafana-74f84c4558-475c6              3/3     Running   0          18h   10.244.2.15   phoenix-cluster-worker          <none>           <none>
+phoenix-monitoring-kube-pr-operator-665cdcb676-bzdgd     1/1     Running   0          19h   10.244.2.7    phoenix-cluster-worker          <none>           <none>
+phoenix-monitoring-kube-state-metrics-78946f548d-jqtxh   1/1     Running   0          19h   10.244.2.8    phoenix-cluster-worker          <none>           <none>
+phoenix-monitoring-prometheus-node-exporter-q48sf        1/1     Running   0          19h   172.19.0.2    phoenix-cluster-worker2         <none>           <none>
+phoenix-monitoring-prometheus-node-exporter-v5ggx        1/1     Running   0          19h   172.19.0.3    phoenix-cluster-worker          <none>           <none>
+phoenix-monitoring-prometheus-node-exporter-xnlpm        1/1     Running   0          19h   172.19.0.4    phoenix-cluster-control-plane   <none>           <none>
+prometheus-phoenix-monitoring-kube-pr-prometheus-0       2/2     Running   0          18h   10.244.1.23   phoenix-cluster-worker2         <none>           <none>

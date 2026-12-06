@@ -1,0 +1,25 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"monitoring.coreos.com/v1","kind":"ServiceMonitor","metadata":{"annotations":{},"labels":{"release":"phoenix-monitoring"},"name":"phoenix-servicemonitor","namespace":"default"},"spec":{"endpoints":[{"interval":"30s","path":"/metrics","port":"http"}],"namespaceSelector":{"matchNames":["default"]},"selector":{"matchLabels":{"app":"phoenix-api"}}}}
+  creationTimestamp: "2026-12-06T03:05:53Z"
+  generation: 1
+  labels:
+    release: phoenix-monitoring
+  name: phoenix-servicemonitor
+  namespace: default
+  resourceVersion: "113988"
+  uid: 6a5562c4-ae31-4670-8ec0-cb34c62f404a
+spec:
+  endpoints:
+  - interval: 30s
+    path: /metrics
+    port: http
+  namespaceSelector:
+    matchNames:
+    - default
+  selector:
+    matchLabels:
+      app: phoenix-api

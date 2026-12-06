@@ -1,0 +1,42 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: phoenix-custom-alerts
+  namespace: monitoring
+  labels:
+    release: phoenix-monitoring
+spec:
+  groups:
+    - name: phoenix.application.alerts
+      rules:
+        - alert: PhoenixPodUnavailable
+          expr: kube_deployment_status_replicas_available{namespace="default",deployment="phoenix-deployment"} < 3
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Phoenix Pods are unavailable"
+            description: "Phoenix deployment has fewer than 3 available replicas for more than 2 minutes."
+
+        - alert: PhoenixPodRestartDetected
+          expr: increase(kube_pod_container_status_restarts_total{namespace="default",pod=~"phoenix-deployment-.*"}[5m]) > 0
+          for: 0m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Phoenix Pod restart detected"
+            description: "A Phoenix container has restarted within the last 5 minutes."
+
+        - alert: PhoenixHighHTTPErrorRate
+          expr: |
+            (
+              sum(rate(phoenix_http_requests_total{status_code=~"5.."}[5m]))
+              /
+              clamp_min(sum(rate(phoenix_http_requests_total[5m])), 0.001)
+            ) > 0.05
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Phoenix HTTP error rate is high"
+            description: "More than 5% of Phoenix HTTP requests are returning 5xx errors."

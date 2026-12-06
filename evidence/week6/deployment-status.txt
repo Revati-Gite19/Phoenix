@@ -1,0 +1,2 @@
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS    IMAGES           SELECTOR
+phoenix-deployment   3/3     3            3           5d1h   phoenix-api   phoenix-api:v5   app=phoenix-api

@@ -1,0 +1,51 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"monitoring.coreos.com/v1","kind":"PrometheusRule","metadata":{"annotations":{},"labels":{"release":"phoenix-monitoring"},"name":"phoenix-custom-alerts","namespace":"monitoring"},"spec":{"groups":[{"name":"phoenix.application.alerts","rules":[{"alert":"PhoenixPodUnavailable","annotations":{"description":"Phoenix deployment has fewer than 3 available replicas for more than 2 minutes.","summary":"Phoenix Pods are unavailable"},"expr":"kube_deployment_status_replicas_available{namespace=\"default\",deployment=\"phoenix-deployment\"} \u003c 3","for":"2m","labels":{"severity":"warning"}},{"alert":"PhoenixPodRestartDetected","annotations":{"description":"A Phoenix container has restarted within the last 5 minutes.","summary":"Phoenix Pod restart detected"},"expr":"increase(kube_pod_container_status_restarts_total{namespace=\"default\",pod=~\"phoenix-deployment-.*\"}[5m]) \u003e 0","for":"0m","labels":{"severity":"warning"}},{"alert":"PhoenixHighHTTPErrorRate","annotations":{"description":"More than 5% of Phoenix HTTP requests are returning 5xx errors.","summary":"Phoenix HTTP error rate is high"},"expr":"(\n  sum(rate(phoenix_http_requests_total{status_code=~\"5..\"}[5m]))\n  /\n  clamp_min(sum(rate(phoenix_http_requests_total[5m])), 0.001)\n) \u003e 0.05\n","for":"2m","labels":{"severity":"critical"}}]}]}}
+    prometheus-operator-validated: "true"
+  creationTimestamp: "2026-12-06T07:35:09Z"
+  generation: 1
+  labels:
+    release: phoenix-monitoring
+  name: phoenix-custom-alerts
+  namespace: monitoring
+  resourceVersion: "130629"
+  uid: 33bc7f3f-bdc6-4dca-81cf-9c95b075a187
+spec:
+  groups:
+  - name: phoenix.application.alerts
+    rules:
+    - alert: PhoenixPodUnavailable
+      annotations:
+        description: Phoenix deployment has fewer than 3 available replicas for more
+          than 2 minutes.
+        summary: Phoenix Pods are unavailable
+      expr: kube_deployment_status_replicas_available{namespace="default",deployment="phoenix-deployment"}
+        < 3
+      for: 2m
+      labels:
+        severity: warning
+    - alert: PhoenixPodRestartDetected
+      annotations:
+        description: A Phoenix container has restarted within the last 5 minutes.
+        summary: Phoenix Pod restart detected
+      expr: increase(kube_pod_container_status_restarts_total{namespace="default",pod=~"phoenix-deployment-.*"}[5m])
+        > 0
+      for: 0m
+      labels:
+        severity: warning
+    - alert: PhoenixHighHTTPErrorRate
+      annotations:
+        description: More than 5% of Phoenix HTTP requests are returning 5xx errors.
+        summary: Phoenix HTTP error rate is high
+      expr: |
+        (
+          sum(rate(phoenix_http_requests_total{status_code=~"5.."}[5m]))
+          /
+          clamp_min(sum(rate(phoenix_http_requests_total[5m])), 0.001)
+        ) > 0.05
+      for: 2m
+      labels:
+        severity: critical

@@ -1,0 +1,19 @@
+
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: phoenix-servicemonitor
+  namespace: default
+  labels:
+    release: phoenix-monitoring
+spec:
+  namespaceSelector:
+    matchNames:
+      - default
+  selector:
+    matchLabels:
+      app: phoenix-api
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 30s
