@@ -1,0 +1,12 @@
+LAST SEEN   TYPE      REASON             OBJECT                                     MESSAGE
+21m         Normal    Killing            pod/phoenix-deployment-84967764bb-9r8br    Stopping container phoenix-api
+21m         Normal    Scheduled          pod/phoenix-deployment-84967764bb-vlwmf    Successfully assigned default/phoenix-deployment-84967764bb-vlwmf to phoenix-cluster-worker
+21m         Normal    SuccessfulCreate   replicaset/phoenix-deployment-84967764bb   Created pod: phoenix-deployment-84967764bb-vlwmf
+21m         Warning   Unhealthy          pod/phoenix-deployment-84967764bb-9r8br    Readiness probe failed: Get "http://10.244.1.27:8000/readyz": dial tcp 10.244.1.27:8000: connect: connection refused
+14m         Warning   Unhealthy          pod/phoenix-deployment-84967764bb-vlwmf    Liveness probe failed: HTTP probe failed with statuscode: 503
+14m         Normal    Killing            pod/phoenix-deployment-84967764bb-vlwmf    Container phoenix-api failed liveness probe, will be restarted
+14m         Normal    Pulled             pod/phoenix-deployment-84967764bb-vlwmf    Container image "phoenix-api:v5" already present on machine and can be accessed by the pod
+14m         Normal    Created            pod/phoenix-deployment-84967764bb-vlwmf    Container created
+14m         Normal    Started            pod/phoenix-deployment-84967764bb-vlwmf    Container started
+14m         Warning   Unhealthy          pod/phoenix-deployment-84967764bb-vlwmf    Readiness probe failed: Get "http://10.244.2.22:8000/readyz": dial tcp 10.244.2.22:8000: connect: connection refused
+13m         Warning   Unhealthy          pod/phoenix-deployment-84967764bb-vlwmf    Startup probe failed: HTTP probe failed with statuscode: 503
