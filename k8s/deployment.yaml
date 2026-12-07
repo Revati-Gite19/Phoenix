@@ -8,6 +8,12 @@ metadata:
 spec:
   replicas: 3
 
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+
   selector:
     matchLabels:
       app: phoenix-api
@@ -18,9 +24,30 @@ spec:
         app: phoenix-api
 
     spec:
+      # Prefer scheduling Phoenix Pods on different nodes
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchLabels:
+                    app: phoenix-api
+                topologyKey: kubernetes.io/hostname
+
+      # Distribute Pods across available nodes
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          nodeTaintsPolicy: Honor
+          labelSelector:
+            matchLabels:
+              app: phoenix-api
+
       containers:
         - name: phoenix-api
-          image: phoenix-api:v2
+          image: phoenix-api:v5
           imagePullPolicy: IfNotPresent
 
           ports:
@@ -35,6 +62,7 @@ spec:
               port: 8000
             periodSeconds: 5
             failureThreshold: 12
+            timeoutSeconds: 1
 
           # Liveness Probe
           livenessProbe:
@@ -43,15 +71,16 @@ spec:
               port: 8000
             periodSeconds: 10
             failureThreshold: 3
+            timeoutSeconds: 1
 
           # Readiness Probe
-                    # Readiness Probe
           readinessProbe:
             httpGet:
               path: /readyz
               port: 8000
             periodSeconds: 5
             failureThreshold: 2
+            timeoutSeconds: 1
 
           # CPU and Memory Resource Management
           resources:
